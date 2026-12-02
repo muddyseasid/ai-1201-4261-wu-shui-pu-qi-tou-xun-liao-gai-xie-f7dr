@@ -1,0 +1,69 @@
+{
+  "actor": "operator",
+  "at": 20000,
+  "scope": "desk",
+  "fairness": {
+    "policy": "balanced",
+    "max_relative_regret": 0.2
+  },
+  "partial_mode": "max_coverage",
+  "pools": [
+    {
+      "pool": "P1-MAIN",
+      "label": "1# 主曝气池（常规工况）",
+      "sets": 3,
+      "request": {
+        "query": "ＤＮ８０ 曝气头 BSPP 8 Nm³/h",
+        "at": 20000,
+        "scope": "desk",
+        "limit": 20,
+        "facts": {
+          "airflow": 8,
+          "thread": "bspp",
+          "old_connection": "threaded-a",
+          "necessary_units": 3.0,
+          "required_thread_pitch": 3.0,
+          "maximum_loss": 25.0
+        }
+      }
+    },
+    {
+      "pool": "P2-LOW-LOSS-A",
+      "label": "2# 低压损曝气池（压损上限 21.5kPa）",
+      "sets": 3,
+      "request": {
+        "query": "ＤＮ８０ 曝气头 BSPP 8 Nm³/h",
+        "at": 20000,
+        "scope": "desk",
+        "limit": 20,
+        "facts": {
+          "airflow": 8,
+          "thread": "bspp",
+          "old_connection": "threaded-a",
+          "necessary_units": 3.0,
+          "required_thread_pitch": 3.0,
+          "maximum_loss": 21.5
+        }
+      }
+    },
+    {
+      "pool": "P3-LOW-LOSS-B",
+      "label": "3# 低压损曝气池（压损上限 21.5kPa）",
+      "sets": 2,
+      "request": {
+        "query": "ＤＮ８０ 曝气头 BSPP 8 Nm³/h",
+        "at": 20000,
+        "scope": "desk",
+        "limit": 20,
+        "facts": {
+          "airflow": 8,
+          "thread": "bspp",
+          "old_connection": "threaded-a",
+          "necessary_units": 2.0,
+          "required_thread_pitch": 3.0,
+          "maximum_loss": 21.5
+        }
+      }
+    }
+  ]
+}

@@ -57,6 +57,9 @@ def parse_cli(argv):
     publish.add_argument('input', help='变更 JSON 路径或 -')
     query = commands.add_parser(LOOKUP, help='生成业务结果')
     query.add_argument('input', help='查询 JSON 路径或 -')
+    allocate = commands.add_parser('allocate', aliases=['pool-allocation', 'allocation', 'plan'],
+                                   help='多曝气池配货建议（逐池复用 cross-fit 询料）')
+    allocate.add_argument('input', help='配货批次 JSON 路径或 -')
     commands.add_parser('status', help='查看当前版本和发布记录')
     demonstrator = commands.add_parser('demo', help='独立演示初始版本、降级和回滚')
     demonstrator.add_argument('--sample', default=SAMPLES)
@@ -83,6 +86,8 @@ def main(argv=None):
             data = desk.publish(read_input(args.input))
         elif args.action == LOOKUP:
             data = desk.lookup(read_input(args.input))
+        elif args.action in ('allocate', 'pool-allocation', 'allocation', 'plan'):
+            data = desk.allocate(read_input(args.input))
         elif args.action == 'status':
             data = desk.status()
         else:

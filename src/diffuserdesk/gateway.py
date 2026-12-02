@@ -14,11 +14,15 @@ from .schema import ContractError, encode, key
 
 BODY_LIMIT = 512 * 1024
 LOOKUP_ROUTE = '/api/cross-fit'
+ALLOCATION_ROUTE = '/api/pool-allocation'
+ALLOCATION_ALIASES = ('/api/allocation', '/api/allocate')
 EXPOSURE_ROUTE = '/api/outcomes'
 EXPERIMENT = False
 ROUTES = [
     ('GET', '/healthz', 'open'), ('GET', '/routes', 'open'), ('GET', '/api/status', 'publisher'),
     ('POST', '/api/releases', 'publisher'), ('POST', LOOKUP_ROUTE, 'reader'),
+    ('POST', ALLOCATION_ROUTE, 'reader'),
+    *[('POST', route, 'reader') for route in ALLOCATION_ALIASES],
 ]
 if EXPERIMENT:
     ROUTES.append(('POST', EXPOSURE_ROUTE, 'reader'))
@@ -152,7 +156,9 @@ class RequestHandler(BaseHTTPRequestHandler):
         if permit == 'publisher':
             return 200, store.publish(request)
         Gateway.enforce_time(gate, request)
-        business = {LOOKUP_ROUTE:store.lookup, EXPOSURE_ROUTE:store.feedback}
+        business = {LOOKUP_ROUTE:store.lookup, EXPOSURE_ROUTE:store.feedback,
+                    ALLOCATION_ROUTE:store.allocate,
+                    **{route: store.allocate for route in ALLOCATION_ALIASES}}
         return 200, business[route_key](request, gate.actor)
 
     def process(self, mutation):

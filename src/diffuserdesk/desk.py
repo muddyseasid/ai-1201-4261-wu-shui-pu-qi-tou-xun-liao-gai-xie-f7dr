@@ -8,6 +8,7 @@ from .airflow_envelope import service as airflow_envelope
 from .adapter_paths import service as adapter_paths
 from .parts_approval import service as parts_approval
 from .retrofit_shortlist import service as retrofit_shortlist
+from .pool_allocation.service import run_allocation
 
 ORDER = (flange_lexicon, diffuser_catalog, thread_standards, airflow_envelope, adapter_paths, parts_approval, retrofit_shortlist)
 OPERATORS = {module.STAGE: module for module in ORDER}
@@ -128,6 +129,10 @@ class DiffuserDesk:
             frame.fit_trace.pop(private_field, None)
         return {'revision': revision, 'request': exposure, 'profiles': frame.retrofit_profiles, 'result': frame.retrofit_orders,
                 'context': frame.fit_trace, 'reasons': dict(sorted(frame.clearance_issues.items()))}
+
+    def allocate(self, raw, actor=None):
+        """多个曝气池的配货建议：逐池走现有询料路径，再做跨池容量编排。"""
+        return run_allocation(self, raw, actor)
 
     def feedback(self, raw, actor=None):
         raise ContractError('unsupported_feedback', 'this workflow does not allocate exposures')

@@ -1,0 +1,68 @@
+{
+  "actor": "operator",
+  "at": 20000,
+  "scope": "desk",
+  "fairness": {
+    "policy": "balanced",
+    "max_relative_regret": 0.2
+  },
+  "pools": [
+    {
+      "pool": "P1-NORTH",
+      "label": "1# 北线曝气池",
+      "sets": 2,
+      "request": {
+        "query": "ＤＮ８０ 曝气头 BSPP 8 Nm³/h",
+        "at": 20000,
+        "scope": "desk",
+        "limit": 20,
+        "facts": {
+          "airflow": 8,
+          "thread": "bspp",
+          "old_connection": "threaded-a",
+          "necessary_units": 2.0,
+          "required_thread_pitch": 3.0,
+          "maximum_loss": 25.0
+        }
+      }
+    },
+    {
+      "pool": "P2-SOUTH",
+      "label": "2# 南线曝气池",
+      "sets": 2,
+      "request": {
+        "query": "ＤＮ８０ 曝气头 BSPP 8 Nm³/h",
+        "at": 20000,
+        "scope": "desk",
+        "limit": 20,
+        "facts": {
+          "airflow": 8,
+          "thread": "bspp",
+          "old_connection": "threaded-a",
+          "necessary_units": 2.0,
+          "required_thread_pitch": 3.0,
+          "maximum_loss": 25.0
+        }
+      }
+    },
+    {
+      "pool": "P3-EAST",
+      "label": "3# 东线曝气池",
+      "sets": 3,
+      "request": {
+        "query": "ＤＮ８０ 曝气头 BSPP 8 Nm³/h",
+        "at": 20000,
+        "scope": "desk",
+        "limit": 20,
+        "facts": {
+          "airflow": 8,
+          "thread": "bspp",
+          "old_connection": "threaded-a",
+          "necessary_units": 3.0,
+          "required_thread_pitch": 3.0,
+          "maximum_loss": 25.0
+        }
+      }
+    }
+  ]
+}
